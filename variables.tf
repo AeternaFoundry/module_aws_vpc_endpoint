@@ -28,6 +28,10 @@ Optional:
         - ipv4 (optional)
         - ipv6 (optional)
         - subnet_id (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -58,6 +62,11 @@ EOT
       ipv6      = optional(string)
       subnet_id = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -65,7 +74,7 @@ EOT
         v.dns_options == null || (v.dns_options.private_dns_preference == null || (contains(["ALL_DOMAINS", "VERIFIED_DOMAINS_ONLY", "VERIFIED_DOMAINS_AND_SPECIFIED_DOMAINS", "SPECIFIED_DOMAINS_ONLY"], v.dns_options.private_dns_preference)))
       )
     ])
-    error_message = "must be one of: ALL_DOMAINS, VERIFIED_DOMAINS_ONLY, VERIFIED_DOMAINS_AND_SPECIFIED_DOMAINS, SPECIFIED_DOMAINS_ONLY"
+    error_message = "must be one of: \"ALL_DOMAINS\", \"VERIFIED_DOMAINS_ONLY\", \"VERIFIED_DOMAINS_AND_SPECIFIED_DOMAINS\", \"SPECIFIED_DOMAINS_ONLY\""
   }
   # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
